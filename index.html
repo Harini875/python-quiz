@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Python Quiz — 5 Questions</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;margin:0}
+    body{background:#f5f7fb;color:#0f172a;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px}
+    .card{width:100%;max-width:760px;background:#fff;border-radius:12px;box-shadow:0 8px 30px rgba(7,10,25,0.08);padding:24px}
+    h1{margin:0 0 8px;font-size:1.4rem}
+    p.lead{margin:0 0 18px;color:#334155}
+    .question{margin-bottom:18px}
+    .q-text{font-weight:600;margin-bottom:8px}
+    label.option{display:block;background:#f8fafc;padding:10px;border-radius:8px;margin-bottom:8px;cursor:pointer;border:1px solid transparent}
+    label.option input{margin-right:10px}
+    label.option:hover{background:#eef2ff}
+    .controls{display:flex;gap:8px;align-items:center;margin-top:12px}
+    button{cursor:pointer;padding:10px 14px;border-radius:8px;border:0;background:#2563eb;color:white;font-weight:600}
+    button.secondary{background:#f1f5f9;color:#0f172a;border:1px solid #e2e8f0}
+    .results{margin-top:18px;padding:12px;border-radius:8px;background:#f8fafc}
+    .explanations{margin-top:12px}
+    .explanations .ex{padding:10px;border-radius:8px;margin-bottom:8px;background:#fff;border:1px solid #eef2ff}
+    footer{margin-top:14px;color:#64748b;font-size:0.9rem}
+    @media (max-width:520px){.card{padding:14px}}
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <header>
+      <h1>Python Quiz — 5 Questions</h1>
+      <p class="lead">Select the best answer for each question and click <strong>Submit</strong>.</p>
+    </header>
+
+    <form id="quizForm" aria-labelledby="quizTitle">
+
+      <section class="question" data-q="1">
+        <div class="q-text">Q1. What is the output of the following code?<pre> x = [1, 2, 3]
+print(x * 2)</pre></div>
+        <label class="option"><input type="radio" name="q1" value="a">a) [2, 4, 6]</label>
+        <label class="option"><input type="radio" name="q1" value="b">b) [1, 2, 3, 1, 2, 3]</label>
+        <label class="option"><input type="radio" name="q1" value="c">c) [1, 2, 3, 2, 4, 6]</label>
+        <label class="option"><input type="radio" name="q1" value="d">d) Error</label>
+      </section>
+
+      <section class="question" data-q="2">
+        <div class="q-text">Q2. Which of the following is <em>immutable</em> in Python?</div>
+        <label class="option"><input type="radio" name="q2" value="a">a) List</label>
+        <label class="option"><input type="radio" name="q2" value="b">b) Dictionary</label>
+        <label class="option"><input type="radio" name="q2" value="c">c) Tuple</label>
+        <label class="option"><input type="radio" name="q2" value="d">d) Set</label>
+      </section>
+
+      <section class="question" data-q="3">
+        <div class="q-text">Q3. What will this code print?<pre>print(type({}))</pre></div>
+        <label class="option"><input type="radio" name="q3" value="a">a) &lt;class 'dict'&gt;</label>
+        <label class="option"><input type="radio" name="q3" value="b">b) &lt;class 'set'&gt;</label>
+        <label class="option"><input type="radio" name="q3" value="c">c) &lt;class 'list'&gt;</label>
+        <label class="option"><input type="radio" name="q3" value="d">d) &lt;class 'tuple'&gt;</label>
+      </section>
+
+      <section class="question" data-q="4">
+        <div class="q-text">Q4. What does <code>len("Python\n")</code> return?</div>
+        <label class="option"><input type="radio" name="q4" value="a">a) 6</label>
+        <label class="option"><input type="radio" name="q4" value="b">b) 7</label>
+        <label class="option"><input type="radio" name="q4" value="c">c) 8</label>
+        <label class="option"><input type="radio" name="q4" value="d">d) Error</label>
+      </section>
+
+      <section class="question" data-q="5">
+        <div class="q-text">Q5. Which keyword is used to define a function in Python?</div>
+        <label class="option"><input type="radio" name="q5" value="a">a) func</label>
+        <label class="option"><input type="radio" name="q5" value="b">b) define</label>
+        <label class="option"><input type="radio" name="q5" value="c">c) def</label>
+        <label class="option"><input type="radio" name="q5" value="d">d) function</label>
+      </section>
+
+      <div class="controls">
+        <button type="button" id="submitBtn">Submit</button>
+        <button type="button" id="resetBtn" class="secondary">Reset</button>
+        <div style="margin-left:auto;color:#475569;font-weight:600" id="scoreBox"></div>
+      </div>
+
+      <div id="results" class="results" hidden>
+        <div id="scoreMsg"></div>
+        <div class="explanations" id="explanations"></div>
+      </div>
+
+    </form>
+
+    <footer>Tip: Save this file as <code>quiz.html</code> and open it in your browser.</footer>
+  </main>
+
+  <script>
+    const answers = { q1: 'b', q2: 'c', q3: 'a', q4: 'b', q5: 'c' };
+    const explanations = {
+      q1: "Answer: b) Because multiplying a list by 2 concatenates the list with itself resulting in [1,2,3,1,2,3].",
+      q2: "Answer: c) Tuple — tuples are immutable; lists, dicts, and sets are mutable.",
+      q3: "Answer: a) {} creates an empty dict, so type({}) is <class 'dict'>.",
+      q4: "Answer: b) 'Python\\n' is 7 characters: P y t h o n and the newline character \\n counts as one, so length is 7.",
+      q5: "Answer: c) 'def' is the keyword used to define functions in Python."
+    };
+
+    function getSelected(form, name){
+      const el = form.querySelector(`input[name="${name}"]:checked`);
+      return el ? el.value : null;
+    }
+
+    function showResults(score, total) {
+      const results = document.getElementById('results');
+      const scoreMsg = document.getElementById('scoreMsg');
+      const box = document.getElementById('scoreBox');
+      scoreMsg.textContent = `You scored ${score} out of ${total}.`;
+      box.textContent = `Score: ${score}/${total}`;
+      const expl = document.getElementById('explanations');
+      expl.innerHTML = '';
+      for (const k of Object.keys(answers)){
+        const div = document.createElement('div');
+        div.className = 'ex';
+        const user = getSelected(document.getElementById('quizForm'), k) || 'No answer';
+        div.innerHTML = `<strong>${k.toUpperCase()} — your answer:</strong> ${user}<br><strong>${explanations[k]}</strong>`;
+        expl.appendChild(div);
+      }
+      results.hidden = false;
+      results.scrollIntoView({behavior:'smooth'});
+    }
+
+    document.getElementById('submitBtn').addEventListener('click', ()=>{
+      const form = document.getElementById('quizForm');
+      let score = 0, total = Object.keys(answers).length;
+      for (const q of Object.keys(answers)){
+        const sel = getSelected(form, q);
+        if (sel && sel === answers[q]) score += 1;
+      }
+      showResults(score, total);
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', ()=>{
+      document.getElementById('quizForm').reset();
+      document.getElementById('results').hidden = true;
+      document.getElementById('scoreBox').textContent = '';
+    });
+  </script>
+</body>
+</html>
